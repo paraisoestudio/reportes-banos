@@ -1,0 +1,114 @@
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "segoe ui", tahoma, geneva, verdana, sans-serif;
+}
+body {
+    background-color: #1a365d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    padding: 35px;
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    margin-bottom: 25px;
+}
+h1 {
+    color: #1a365d;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+.subtitulo {
+    color: #555555;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+label {
+    display: block;
+    color: #1a365d;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+input, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #d1d9e6;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 22px;
+    transition: border-color 0.3s ease;
+}
+input:focus, textarea:focus {
+    border-color: #1a365d;
+    outline: none;
+}
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+#btnEnviar{
+    width: 100%;
+    background-color: #1a365d;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#btnEnviar:hover {
+    background-color: #2c5282;
+}
+.boton-sesion { 
+   width: 100%;
+   max-width: 420px;
+   text-align: center;
+}
+
+#btnIniciarSesion {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #09c3f7;
+    color: #fff;
+    cursor: pointer;
+}
+
+#btnIngresar {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background-color:#1a365d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnIngresar:horver {
+    background-color: #2c5282;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2)
+}

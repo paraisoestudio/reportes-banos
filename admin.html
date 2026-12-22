@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administracion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "segoe ui", tahoma, geneva, verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a365d;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+    
+        .volver {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            color: #1a365d;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .volver:hover {
+            background-color: #e8e8e8;
+        }
+
+        h1 {
+            color: #f0f0f0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+       
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tabla-contenedor {
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #2c5282;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td{
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #333333;
+        }
+
+        tr:hover {
+            background-color: #f7fafc;
+        }
+
+        .estado-pendiente {
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .estado-proceso {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .estado-resuelto {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            margin: 2px;
+            font-size: 14px;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn-proceso {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-resuelto {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .btn-pendiente {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .cargando {
+            text-align: center;
+            padding: 40px;
+            color: #666666;
+            font-size: 18px;
+        }
+
+        .sin-reportes {
+            text-align: center;
+            padding: 40px;
+            color: #666666;
+        }
+
+        .fecha {
+            font-size: 0.9em;
+        }
+
+        </style>
+</head>
+<body>
+    <div class="contenedor">
+        <a href="index.html" class="volver">Volver al formulario</a>
+
+        <h1>📋 Gestión de Reportes de Baños</h1>
+
+        <div class="tabla-contenedor">
+            <table id="tablaReportes">
+            <thead>
+                <tr>
+                    <th>Ubicación</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th>Cambiar Estado</th>
+                </tr>
+            </thead>
+            <tbody id="listaReportes">
+                <tr>
+                    <td colspan="5" class="cargando">Cargando reportes...</td>
+                </tr>
+            </tbody>
+            </table>
+        </div>>
+       </div>  
+       
+       <script type="module">
+        // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+  import { getFirestore, collection, addDoc, onSnapshot, updateDoc, doc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyA0McOvcPQDTIYv2jFnEpY6i-wVlJ69a94",
+    authDomain: "proyecto-limpieza-7c80b.firebaseapp.com",
+    projectId: "proyecto-limpieza-7c80b",
+    storageBucket: "proyecto-limpieza-7c80b.firebasestorage.app",
+    messagingSenderId: "341530637269",
+    appId: "1:341530637269:web:892fcffd734ba160ae035c"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  const listaReportes =document.getElementById("listaReportes");
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+
+        console.log("correo real de firebase:", user.email);
+
+  onSnapshot(collection(db, "reportes"), (Snapshot) => {
+    listaReportes.innerHTML = "";
+
+    if (Snapshot.empty) {
+        listaReportes.innerHTML = `
+        <tr>
+            <td colspan="5" class="sin-reportes">
+                📭 No hay reportes registrados aún.
+            </td>
+        </tr>
+        `;
+        return;
+    }
+
+    Snapshot.forEach((documento) => {
+        const reporte = documento.data();
+        const id =documento.id;
+        const fecha = reporte.fecha ? new Date(reporte.fecha.toDate()).toLocaleString(`es-MX`) : "sin fecha";
+        const estado = reporte.estado || "pendiente";
+
+        let claseEstado = "estado-pendiente";
+        if (estado === "en proceso") claseEstado = "estado-proceso";
+        if (estado === "resuelto") claseEstado = "estado-resuelto";
+
+        listaReportes.innerHTML += `
+        <tr>
+            <td><strong>${reporte.ubicacion || "sin ubicacion"}</strong></td>
+            <td>${reporte.descripcion || "sin descripcion"}</td>
+            <td class="fecha">${fecha}</td>
+            <td><span class="${claseEstado}">${estado}</span></td>
+            <td>
+                ${estado !== "pendiente" ? `<button class="btn btn-pendiente" data-id="${id}" data-estado="pendiente">Pendiente</button>` : ""}
+                ${estado !== "en proceso" ? `<button class="btn btn-proceso" data-id="${id}"  data-estado="en proceso">En Proceso</button>` : ""}
+                ${estado !== "resuelto" ? `<button class="btn btn-resuelto" data-id="${id}" data-estado="resuelto">Resuelto</button>` : ""}
+            </td>
+        </tr>
+        `;
+    });
+});
+
+} else {
+    window.location.href = "login.html";
+}
+  });   
+    
+  document.addEventListener("click", async (e) => {
+    if(e.target.dataset.id){
+        const idReporte = e.target.dataset.id;
+        const nuevoEstado = e.target.dataset.estado;
+        try {
+            const referencia = doc(db, "reportes", idReporte);
+            await updateDoc(referencia, {
+                estado: nuevoEstado
+            });
+        } catch (error) {
+            console.error("error al cambiar el estado", error);
+            alert("no se pudo cambiar el estado");
+        }
+    }
+  });
+       </script>
+</body>
+</html>
